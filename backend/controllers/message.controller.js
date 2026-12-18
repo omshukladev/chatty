@@ -130,9 +130,18 @@ const sendMessage = asyncHandler(async (req, res) => {
   const decryptedMessage = { ...newMessage._doc };
   if (decryptedMessage.text) decryptedMessage.text = decryptText(decryptedMessage.text);
 
-  // emit decrypted message
+  // emit decrypted message with sender identity for the receiver's notification
   const receiverSocketId = getReceiverSocketId(receiverId);
-  if (receiverSocketId) io.to(receiverSocketId).emit("newMessage", decryptedMessage);
+  if (receiverSocketId) {
+    io.to(receiverSocketId).emit("newMessage", {
+      ...decryptedMessage,
+      sender: {
+        _id: senderId,
+        fullName: req.user.fullName,
+        profilePic: req.user.profilePic,
+      },
+    });
+  }
 
   // STEP: 5. Return response
   res.status(200).json(new ApiResponse(200,decryptedMessage , "Message sent successfully"));

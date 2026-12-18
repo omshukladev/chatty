@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Chatty - Checkup Report</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style>
+		body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+		.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+		.report-section { border: 1px solid #222226; background: #0a0a0b; position: relative; }
+		.corner-box { position: absolute; width: 20px; height: 20px; border: 1px solid #222226; background: #000; }
+	</style>
+</head>
+<body class="bg-black text-[#fafafa]">
+	<main class="mx-auto w-full max-w-6xl px-5 py-8 md:px-10 md:py-12">
+		<header class="report-section mb-8 p-6 md:p-8">
+			<div class="corner-box left-0 top-0 -translate-x-1/2 -translate-y-1/2"></div>
+			<div class="corner-box right-0 top-0 translate-x-1/2 -translate-y-1/2"></div>
+			<div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+				<div>
+					<div class="mono mb-2 text-xs tracking-widest text-[#666]">// CHECKUP</div>
+					<h1 class="text-4xl font-bold tracking-tight md:text-6xl">Chatty</h1>
+					<p class="mt-3 max-w-xl text-sm leading-6 text-[#a0a0a0]">
+						One-to-one messaging, product register. Paper-and-ink redesign, audited at 1440 and 390px, with reflow checks from 320 to 2560px.
+					</p>
+				</div>
+				<div class="mono text-left text-xs text-[#666] md:text-right">
+					<div>COMMANDCODE REPORT</div>
+					<div class="text-[#444]">2026-10-25</div>
+				</div>
+			</div>
+		</header>
+
+		<section class="report-section mb-8 p-6 md:p-8">
+			<div class="corner-box left-0 top-0 -translate-x-1/2 -translate-y-1/2"></div>
+			<div class="corner-box right-0 top-0 translate-x-1/2 -translate-y-1/2"></div>
+			<div class="grid gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+				<div>
+					<div class="mono mb-2 text-xs tracking-widest text-[#666]">// OVERALL</div>
+					<div class="text-6xl font-bold tracking-tight md:text-7xl">45</div>
+					<div class="mt-1 text-lg text-[#666]">/ 60</div>
+					<div class="mt-4 inline-flex border border-[#fbbf24]/30 bg-[#fbbf24]/10 px-3 py-1 text-sm text-[#fbbf24]">Needs changes</div>
+					<div class="mono mt-4 text-xs text-[#666]">No HIGH findings. 6 MEDIUM, 2 LOW.</div>
+				</div>
+				<div>
+					<div class="mono mb-3 text-xs tracking-widest text-[#666]">// TL;DR</div>
+					<p class="text-sm leading-6 text-[#a0a0a0]">
+						The paper-and-ink direction is coherent, readable, and visibly authored. The core chat surface is operable with a mouse and with a keyboard in Chrome, and nothing HIGH blocks it. Two gaps keep it from being ship-clean: the message scroll region and the tab control do not deliver the keyboard model and semantics they imply, and mobile form fields compute to 15px, which invites iOS Safari auto-zoom. A failed send also deletes the message and clears the draft.
+					</p>
+					<p class="mt-4 text-sm leading-6 text-[#fbbf24]">
+						Fix the accessibility cluster first, then the mobile input size, then the failed-send recovery.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="report-section mb-8 p-6 md:p-8">
+			<div class="mono mb-6 text-xs tracking-widest text-[#666]">// HEURISTIC SCORES</div>
+			<div class="overflow-x-auto">
+				<table class="w-full min-w-[720px] border-collapse text-sm">
+					<thead>
+						<tr class="border-b border-[#222226] text-left mono text-xs text-[#666]">
+							<th class="py-3 pr-4 font-normal">#</th>
+							<th class="py-3 pr-4 font-normal">VITAL</th>
+							<th class="py-3 pr-4 font-normal">SCORE</th>
+							<th class="py-3 font-normal">KEY FINDING</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="border-b border-[#1a1a1e]">
+							<td class="py-4 pr-4 text-[#555]">1</td>
+							<td class="py-4 pr-4 text-[#fafafa]">Intentionality</td>
+							<td class="py-4 pr-4 text-[#34d399]">10/10</td>
+							<td class="py-4 text-[#a0a0a0]">Distinct paper/ink tokens, serif display, mono registry labels, square portraits. No default palette remains.</td>
+						</tr>
+						<tr class="border-b border-[#1a1a1e]">
+							<td class="py-4 pr-4 text-[#555]">2</td>
+							<td class="py-4 pr-4 text-[#fafafa]">Readability</td>
+							<td class="py-4 pr-4 text-[#34d399]">10/10</td>
+							<td class="py-4 text-[#a0a0a0]">15px body at 1.55 on a 68ch measure. Body contrast 15.35:1, muted labels 4.92:1.</td>
+						</tr>
+						<tr class="border-b border-[#1a1a1e]">
+							<td class="py-4 pr-4 text-[#555]">3</td>
+							<td class="py-4 pr-4 text-[#fafafa]">Usability</td>
+							<td class="py-4 pr-4 text-[#fbbf24]">5/10</td>
+							<td class="py-4 text-[#a0a0a0]">Failed sends remove the message and clear the composer. Timestamps show time only.</td>
+						</tr>
+						<tr class="border-b border-[#1a1a1e]">
+							<td class="py-4 pr-4 text-[#555]">4</td>
+							<td class="py-4 pr-4 text-[#fafafa]">Responsiveness</td>
+							<td class="py-4 pr-4 text-[#fbbf24]">5/10</td>
+							<td class="py-4 text-[#a0a0a0]">No overflow from 320 to 2560px, but inputs compute to 15px at 390px and trigger iOS zoom.</td>
+						</tr>
+						<tr class="border-b border-[#1a1a1e]">
+							<td class="py-4 pr-4 text-[#555]">5</td>
+							<td class="py-4 pr-4 text-[#fafafa]">Speed</td>
+							<td class="py-4 pr-4 text-[#34d399]">10/10</td>
+							<td class="py-4 text-[#a0a0a0]">System fonts only. 111.97 KB gzip JS, 5.32 KB gzip CSS. No font or image requests on login.</td>
+						</tr>
+						<tr>
+							<td class="py-4 pr-4 text-[#555]">6</td>
+							<td class="py-4 pr-4 text-[#fafafa]">Accessibility</td>
+							<td class="py-4 pr-4 text-[#fbbf24]">5/10</td>
+							<td class="py-4 text-[#a0a0a0]">Visible focus and a full tab path, but the message scroller is unnamed, focus is lost on close, and the tab role has no arrow keys.</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="report-section mb-8 p-6 md:p-8">
+			<div class="mono mb-6 text-xs tracking-widest text-[#666]">// COGNITIVE LOAD / RISK</div>
+			<div class="grid gap-6 md:grid-cols-2">
+				<div>
+					<div class="mb-3 text-xl font-semibold">Moderate, concentrated</div>
+					<ul class="space-y-3 text-sm text-[#a0a0a0]">
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>Body text and controls clear contrast; focus ring is visible everywhere tested.</li>
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>No horizontal overflow at 320px or 720px reflow.</li>
+						<li><span class="mono mr-2 text-[#fbbf24]">WATCH</span>Keyboard semantics around the message scroller and tabs are incomplete.</li>
+						<li><span class="mono mr-2 text-[#fbbf24]">WATCH</span>15px mobile inputs invite iOS auto-zoom.</li>
+						<li><span class="mono mr-2 text-[#fbbf24]">WATCH</span>Failed sends lose both the message and the draft.</li>
+						<li><span class="mono mr-2 text-[#ef4444]">FAIL</span>None. No HIGH escalation trigger was confirmed.</li>
+					</ul>
+				</div>
+				<div>
+					<div class="mono mb-3 text-xs tracking-widest text-[#666]">// NEXT MODES</div>
+					<div class="flex flex-wrap gap-2">
+						<span class="border border-[#333] px-3 py-1 text-sm text-[#a0a0a0]">/design a11y</span>
+						<span class="border border-[#333] px-3 py-1 text-sm text-[#a0a0a0]">/design responsive</span>
+						<span class="border border-[#333] px-3 py-1 text-sm text-[#a0a0a0]">/design interaction</span>
+						<span class="border border-[#333] px-3 py-1 text-sm text-[#a0a0a0]">/design finish</span>
+					</div>
+					<p class="mt-4 text-sm leading-6 text-[#666]">
+						Reports do not fix. Run a fix mode to apply the findings, then re-run checkup.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="report-section mb-8 p-6 md:p-8">
+			<div class="mono mb-6 text-xs tracking-widest text-[#666]">// WHAT'S WORKING</div>
+			<div class="grid gap-4 md:grid-cols-3">
+				<article class="border border-[#1f1f24] p-4">
+					<h2 class="mb-2 text-sm font-semibold">An authored surface</h2>
+					<p class="text-sm leading-6 text-[#a0a0a0]">Paper, ink, clay, and moss carry roles. Serif names, mono metadata, and square portraits make the product legible as itself, not as a template.</p>
+				</article>
+				<article class="border border-[#1f1f24] p-4">
+					<h2 class="mb-2 text-sm font-semibold">Reading holds up</h2>
+					<p class="text-sm leading-6 text-[#a0a0a0]">15px body, 68ch measure, 15.35:1 body contrast, 4.92:1 muted labels. The squint test keeps the wordmark, conversation list, thread, and composer in order.</p>
+				</article>
+				<article class="border border-[#1f1f24] p-4">
+					<h2 class="mb-2 text-sm font-semibold">States are designed</h2>
+					<p class="text-sm leading-6 text-[#a0a0a0]">Empty, no-chats, no-history, loading skeletons, hover, focus-visible, active, disabled, and error toast all use the same language. Reduced motion removes CSS entrances.</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="report-section mb-8 p-6 md:p-8">
+			<div class="mono mb-6 text-xs tracking-widest text-[#666]">// FINDINGS</div>
+			<div class="overflow-x-auto">
+				<table class="w-full min-w-[980px] border-collapse text-sm">
+					<thead>
+						<tr class="border-b border-[#222226] text-left mono text-xs text-[#666]">
+							<th class="py-3 pr-4 font-normal">#</th>
+							<th class="py-3 pr-4 font-normal">SEVERITY</th>
+							<th class="py-3 pr-4 font-normal">DISCIPLINE</th>
+							<th class="py-3 pr-4 font-normal">LOCATION</th>
+							<th class="py-3 pr-4 font-normal">BEFORE</th>
+							<th class="py-3 pr-4 font-normal">AFTER</th>
+							<th class="py-3 font-normal">WHY</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="border-b border-[#1a1a1e] align-top">
+							<td class="py-4 pr-4 text-[#555]">1</td>
+							<td class="py-4 pr-4"><span class="mono border border-[#fbbf24]/40 bg-[#fbbf24]/10 px-2 py-0.5 text-xs text-[#fbbf24]">MEDIUM</span></td>
+							<td class="py-4 pr-4 text-[#fafafa]">Accessibility</td>
+							<td class="py-4 pr-4 mono text-[11px] text-[#a0a0a0]">ChatContainer.jsx:42-43</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]">Scrollable history is a plain div with no name; <span class="mono">role="log"</span> is on the inner, non-scrollable wrapper.</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]">Move <span class="mono">role="log" aria-label="Messages" tabIndex={0}</span> onto the scroll container.</td>
+							<td class="py-4 text-[#a0a0a0]">Keyboard users in some engines cannot scroll history, and the region announces nothing.</td>
+						</tr>
+						<tr class="border-b border-[#1a1a1e] align-top">
+							<td class="py-4 pr-4 text-[#555]">2</td>
+							<td class="py-4 pr-4"><span class="mono border border-[#fbbf24]/40 bg-[#fbbf24]/10 px-2 py-0.5 text-xs text-[#fbbf24]">MEDIUM</span></td>
+							<td class="py-4 pr-4 text-[#fafafa]">Accessibility</td>
+							<td class="py-4 pr-4 mono text-[11px] text-[#a0a0a0]">ChatHeader.jsx:51, ChatPage.jsx:99</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]">Closing unmounts the focused close button; after Escape, focus is on <span class="mono">BODY</span>.</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]">Return focus to the rail row that opened the conversation.</td>
+							<td class="py-4 text-[#a0a0a0]">Keyboard users lose their place and must restart the tab walk.</td>
+						</tr>
+						<tr class="border-b border-[#1a1a1e] align-top">
+							<td class="py-4 pr-4 text-[#555]">3</td>
+							<td class="py-4 pr-4"><span class="mono border border-[#fbbf24]/40 bg-[#fbbf24]/10 px-2 py-0.5 text-xs text-[#fbbf24]">MEDIUM</span></td>
+							<td class="py-4 pr-4 text-[#fafafa]">Accessibility</td>
+							<td class="py-4 pr-4 mono text-[11px] text-[#a0a0a0]">ActiveTabSwitch.jsx:7,17,27</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]">Two <span class="mono">role="tab"</span> buttons, both <span class="mono">tabIndex=0</span>, no key handlers. ArrowRight does nothing.</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]">Add roving tabindex and arrow keys, or use buttons with <span class="mono">aria-pressed</span>.</td>
+							<td class="py-4 text-[#a0a0a0]">The tab role promises a keyboard model the surface does not deliver.</td>
+						</tr>
+						<tr class="border-b border-[#1a1a1e] align-top">
+							<td class="py-4 pr-4 text-[#555]">4</td>
+							<td class="py-4 pr-4"><span class="mono border border-[#fbbf24]/40 bg-[#fbbf24]/10 px-2 py-0.5 text-xs text-[#fbbf24]">MEDIUM</span></td>
+							<td class="py-4 pr-4 text-[#fafafa]">Layout</td>
+							<td class="py-4 pr-4 mono text-[11px] text-[#a0a0a0]">index.css:125</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]"><span class="mono">.field</span> applies <span class="mono">text-[15px]</span>, overriding the 16px base. Computed 15px at 390px.</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]">16px below 640px, 15px at <span class="mono">sm</span> and above.</td>
+							<td class="py-4 text-[#a0a0a0]">iOS Safari auto-zooms the viewport on focus below 16px.</td>
+						</tr>
+						<tr class="border-b border-[#1a1a1e] align-top">
+							<td class="py-4 pr-4 text-[#555]">5</td>
+							<td class="py-4 pr-4"><span class="mono border border-[#fbbf24]/40 bg-[#fbbf24]/10 px-2 py-0.5 text-xs text-[#fbbf24]">MEDIUM</span></td>
+							<td class="py-4 pr-4 text-[#fafafa]">Interaction</td>
+							<td class="py-4 pr-4 mono text-[11px] text-[#a0a0a0]">useChatStore.js:81,100,102</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]">On failure the optimistic note is removed and the composer clears. Verified 24 to 25 to 24 notes, composer empty.</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]">Keep the failed message with a retry action and preserve the draft.</td>
+							<td class="py-4 text-[#a0a0a0]">The user loses what they wrote and must retype it.</td>
+						</tr>
+						<tr class="border-b border-[#1a1a1e] align-top">
+							<td class="py-4 pr-4 text-[#555]">6</td>
+							<td class="py-4 pr-4"><span class="mono border border-[#fbbf24]/40 bg-[#fbbf24]/10 px-2 py-0.5 text-xs text-[#fbbf24]">MEDIUM</span></td>
+							<td class="py-4 pr-4 text-[#fafafa]">Interaction</td>
+							<td class="py-4 pr-4 mono text-[11px] text-[#a0a0a0]">ChatContainer.jsx:70-73</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]">Notes render <span class="mono">toLocaleTimeString</span> only. No date, no day divider.</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]">Group by day with a dated divider, or show the date when not today.</td>
+							<td class="py-4 text-[#a0a0a0]">Threads that span days have no temporal context.</td>
+						</tr>
+						<tr class="border-b border-[#1a1a1e] align-top">
+							<td class="py-4 pr-4 text-[#555]">7</td>
+							<td class="py-4 pr-4"><span class="mono border border-[#555]/60 bg-[#222]/40 px-2 py-0.5 text-xs text-[#a0a0a0]">LOW</span></td>
+							<td class="py-4 pr-4 text-[#fafafa]">Accessibility</td>
+							<td class="py-4 pr-4 mono text-[11px] text-[#a0a0a0]">ChatPage.jsx:29</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]">Wordmark is a span; the chat page has 0 <span class="mono">h1</span> and starts at <span class="mono">h2</span>.</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]">Make the wordmark the page <span class="mono">h1</span>, or add a visually appropriate one.</td>
+							<td class="py-4 text-[#a0a0a0]">Screen-reader heading navigation has no page root.</td>
+						</tr>
+						<tr class="align-top">
+							<td class="py-4 pr-4 text-[#555]">8</td>
+							<td class="py-4 pr-4"><span class="mono border border-[#555]/60 bg-[#222]/40 px-2 py-0.5 text-xs text-[#a0a0a0]">LOW</span></td>
+							<td class="py-4 pr-4 text-[#fafafa]">Interaction</td>
+							<td class="py-4 pr-4 mono text-[11px] text-[#a0a0a0]">ActiveTabSwitch.jsx:7, ProfileHeader.jsx:23</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]">Tabs measure 42.5px tall and the avatar button 42px at 390px.</td>
+							<td class="py-4 pr-4 text-[#a0a0a0]">Add <span class="mono">min-h-11</span> to tabs; size the avatar button to 44px.</td>
+							<td class="py-4 text-[#a0a0a0]">Two touch targets sit just under the 44px floor.</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="report-section mb-8 p-6 md:p-8">
+			<div class="mono mb-6 text-xs tracking-widest text-[#666]">// PRIORITY ISSUES</div>
+			<div class="space-y-5">
+				<article class="border border-[#2a1d22] bg-[#110b0d] p-5">
+					<div class="mono mb-2 text-xs text-[#fbbf24]">P1 / ACCESSIBILITY</div>
+					<h2 class="mb-2 text-lg font-semibold">Message history is not a named keyboard region</h2>
+					<p class="mb-4 text-sm leading-6 text-[#a0a0a0]">At <span class="mono">ChatContainer.jsx:42-43</span>, the scrollable div has no tabindex or name, while <span class="mono">role="log"</span> sits on the inner wrapper. Chrome 132+ focuses the scroller in the tab walk; Firefox and Safari do not promise it.</p>
+					<div class="border-l border-[#fbbf24] pl-4 text-sm leading-6 text-[#fbbf24]">FIX: Move the log role, label, and <span class="mono">tabIndex=0</span> onto the scroll container. Run <span class="mono">/design a11y</span>.</div>
+				</article>
+				<article class="border border-[#2a1d22] bg-[#110b0d] p-5">
+					<div class="mono mb-2 text-xs text-[#fbbf24]">P1 / ACCESSIBILITY</div>
+					<h2 class="mb-2 text-lg font-semibold">Closing a conversation drops focus to the body</h2>
+					<p class="mb-4 text-sm leading-6 text-[#a0a0a0]">The close control is unmounted at <span class="mono">ChatHeader.jsx:51</span>; after Escape, <span class="mono">document.activeElement</span> is <span class="mono">BODY</span>. A keyboard user has to restart the walk from the masthead.</p>
+					<div class="border-l border-[#fbbf24] pl-4 text-sm leading-6 text-[#fbbf24]">FIX: Store the originating rail row and return focus to it on close.</div>
+				</article>
+				<article class="border border-[#2a1d22] bg-[#110b0d] p-5">
+					<div class="mono mb-2 text-xs text-[#fbbf24]">P1 / ACCESSIBILITY</div>
+					<h2 class="mb-2 text-lg font-semibold">Tabs announce a pattern they do not implement</h2>
+					<p class="mb-4 text-sm leading-6 text-[#a0a0a0]">Both tabs are <span class="mono">tabIndex=0</span> and <span class="mono">ArrowRight</span> leaves focus and selection on Chats. The <span class="mono">role="tab"</span> contract expects roving tabindex and arrow keys.</p>
+					<div class="border-l border-[#fbbf24] pl-4 text-sm leading-6 text-[#fbbf24]">FIX: Implement the tab key model, or drop the roles and use buttons with <span class="mono">aria-pressed</span>.</div>
+				</article>
+				<article class="border border-[#2a1d22] bg-[#110b0d] p-5">
+					<div class="mono mb-2 text-xs text-[#fbbf24]">P1 / LAYOUT</div>
+					<h2 class="mb-2 text-lg font-semibold">Mobile inputs compute to 15px</h2>
+					<p class="mb-4 text-sm leading-6 text-[#a0a0a0]"><span class="mono">.field</span> overrides the 16px base. The composer and both auth fields measure 15px at 390px, so focusing any of them in iOS Safari zooms the viewport and breaks the layout.</p>
+					<div class="border-l border-[#fbbf24] pl-4 text-sm leading-6 text-[#fbbf24]">FIX: 16px below 640px, 15px at <span class="mono">sm</span>. Run <span class="mono">/design responsive</span>.</div>
+				</article>
+				<article class="border border-[#2a1d22] bg-[#110b0d] p-5">
+					<div class="mono mb-2 text-xs text-[#fbbf24]">P1 / INTERACTION</div>
+					<h2 class="mb-2 text-lg font-semibold">A failed send deletes the message and the draft</h2>
+					<p class="mb-4 text-sm leading-6 text-[#a0a0a0]">Against an unreachable API, the optimistic note appeared and was removed within 1.5s; the composer ended empty. Only a transient toast reports the failure. There is no retry.</p>
+					<div class="border-l border-[#fbbf24] pl-4 text-sm leading-6 text-[#fbbf24]">FIX: Keep the note in a failed state with retry; preserve the draft.</div>
+				</article>
+			</div>
+		</section>
+
+		<section class="report-section mb-8 p-6 md:p-8">
+			<div class="mono mb-6 text-xs tracking-widest text-[#666]">// VERIFICATION</div>
+			<div class="grid gap-8 md:grid-cols-2">
+				<div>
+					<div class="mono mb-3 text-xs text-[#34d399]">PASSED</div>
+					<ul class="space-y-2 text-sm leading-6 text-[#a0a0a0]">
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>Production build: 347.66 KB JS / 111.97 KB gzip, 21.59 KB CSS / 5.32 KB gzip.</li>
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>Lint: 0 errors; one pre-existing exhaustive-deps warning.</li>
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>Contrast: body 15.35:1, secondary 8.26:1, muted 4.92:1, clay 5.09:1, field border 3.29:1, placeholder 4.93:1.</li>
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>No horizontal overflow at 2560, 1440, 1024, 768, 720, 390, and 320px.</li>
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>13-stop tab walk reaches every control. Focused outline is 2px solid rgb(169, 68, 36).</li>
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>Reduced motion: <span class="mono">.note</span> animation is none under reduce and <span class="mono">note-in</span> otherwise.</li>
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>Login failure toast exposes <span class="mono">role="status"</span> and <span class="mono">aria-live="polite"</span>.</li>
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>Login route makes 0 font-file and 0 image requests; system stacks confirmed.</li>
+					</ul>
+				</div>
+				<div>
+					<div class="mono mb-3 text-xs text-[#666]">NOT VERIFIED</div>
+					<ul class="space-y-2 text-sm leading-6 text-[#a0a0a0]">
+						<li><span class="mono mr-2 text-[#666]">GAP</span>End-to-end send, Cloudinary upload, and socket delivery. No local MongoDB was available.</li>
+						<li><span class="mono mr-2 text-[#666]">GAP</span>Real screen-reader announcement; roles and names were inspected in the accessibility tree only.</li>
+						<li><span class="mono mr-2 text-[#666]">GAP</span>iOS Safari zoom; inferred from the computed 15px size, no device tested.</li>
+						<li><span class="mono mr-2 text-[#666]">GAP</span>Smooth scroll under reduced motion. Headless Chrome did not animate it; the source requests smooth unconditionally at ChatContainer.jsx:32.</li>
+						<li><span class="mono mr-2 text-[#666]">GAP</span>Scroller focusability in Firefox and Safari; Chrome only.</li>
+						<li><span class="mono mr-2 text-[#666]">GAP</span>CLS, field performance, and RTL rendering.</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="report-section mb-8 p-6 md:p-8">
+			<div class="mono mb-6 text-xs tracking-widest text-[#666]">// CONSIDERED BUT REJECTED</div>
+			<div class="overflow-x-auto">
+				<table class="w-full min-w-[820px] border-collapse text-sm">
+					<thead>
+						<tr class="border-b border-[#222226] text-left mono text-xs text-[#666]">
+							<th class="py-3 pr-4 font-normal">LOCATION</th>
+							<th class="py-3 pr-4 font-normal">CANDIDATE</th>
+							<th class="py-3 font-normal">REJECTED BECAUSE</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="border-b border-[#1a1a1e] align-top">
+							<td class="py-4 pr-4 mono text-[11px] text-[#a0a0a0]">LoginPage, useAuthStore</td>
+							<td class="py-4 pr-4 text-[#fafafa]">Field-level auth errors</td>
+							<td class="py-4 text-[#a0a0a0]">The toast is announced politely, and the backend returns a deliberately generic credential error.</td>
+						</tr>
+						<tr class="border-b border-[#1a1a1e] align-top">
+							<td class="py-4 pr-4 mono text-[11px] text-[#a0a0a0]">index.css:81, ChatContainer:70</td>
+							<td class="py-4 pr-4 text-[#fafafa]">Raise 11px labels to 12px</td>
+							<td class="py-4 text-[#a0a0a0]">Non-body labels with 4.92:1 and 8.32:1 contrast; raising them costs density with no measured task gain.</td>
+						</tr>
+						<tr class="border-b border-[#1a1a1e] align-top">
+							<td class="py-4 pr-4 mono text-[11px] text-[#a0a0a0]">ChatsList, ContactList</td>
+							<td class="py-4 pr-4 text-[#fafafa]">Search and filters</td>
+							<td class="py-4 text-[#a0a0a0]">Not exercised with a large dataset; adding it now would be scope creep.</td>
+						</tr>
+						<tr class="border-b border-[#1a1a1e] align-top">
+							<td class="py-4 pr-4 mono text-[11px] text-[#a0a0a0]">Accessibility tree root</td>
+							<td class="py-4 pr-4 text-[#fafafa]">Root marked clickable</td>
+							<td class="py-4 text-[#a0a0a0]">No inline handlers exist; the annotation is a tree-flattening artifact.</td>
+						</tr>
+						<tr class="align-top">
+							<td class="py-4 pr-4 mono text-[11px] text-[#a0a0a0]">Login submit button</td>
+							<td class="py-4 pr-4 text-[#fafafa]">Clay primary button</td>
+							<td class="py-4 text-[#a0a0a0]">That is the hover state after a click, not the resting treatment.</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<footer class="mono py-8 text-center text-xs tracking-widest text-[#444]">
+			Generated with CommandCode - 2026-10-25
+		</footer>
+	</main>
+</body>
+</html>

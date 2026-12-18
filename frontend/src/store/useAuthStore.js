@@ -20,13 +20,19 @@ export const useAuthStore = create(
       checkAuth: async () => {
         try {
           const res = await axiosInstance.get("/auth/me");
-          if (res.data?.data?.user) {
-            set({ authUser: res.data.data.user });
+          const user = res.data?.data?.user || res.data?.data;
+
+          if (user?._id) {
+            set({ authUser: user });
             get().connectSocket();
+          } else {
+            set({ authUser: null });
+            get().disconnectSocket();
           }
         } catch (error) {
           console.log("Error in checkAuth:", error);
           set({ authUser: null });
+          get().disconnectSocket();
         } finally {
           set({ isCheckingAuth: false });
         }
@@ -71,6 +77,7 @@ export const useAuthStore = create(
         } catch (error) {
           console.error("Logout error:", error);
           set({ authUser: null });
+          get().disconnectSocket();
         }
       },
 
@@ -132,7 +139,11 @@ export const useAuthStore = create(
       },
 
       disconnectSocket: () => {
-        if (get().socket?.connected) get().socket.disconnect();
+        const socket = get().socket;
+        if (socket) {
+          socket.disconnect();
+          set({ socket: null, onlineUsers: [] });
+        }
       },
     }),
     {

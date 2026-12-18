@@ -4,8 +4,9 @@ import UsersLoadingSkeleton from "./UsersLoadingSkeleton";
 import NoChatsFound from "./NoChatsFound";
 import { useAuthStore } from "../store/useAuthStore";
 
-function ChatsList() {
-  const { getAllContacts, allContacts, isUsersLoading, setSelectedUser } = useChatStore();
+function ContactList() {
+  const { getAllContacts, allContacts, isUsersLoading, setSelectedUser, selectedUser } =
+    useChatStore();
   const { onlineUsers } = useAuthStore();
 
   useEffect(() => {
@@ -16,24 +17,38 @@ function ChatsList() {
   if (allContacts.length === 0) return <NoChatsFound />;
 
   return (
-    <>
-      {allContacts.map((contact) => (
-        <div
-          key={contact._id}
-          className="bg-cyan-500/10 p-4 rounded-lg cursor-pointer hover:bg-cyan-500/20 transition-colors"
-          onClick={() => setSelectedUser(contact)}
-        >
-          <div className="flex items-center gap-3">
-            <div className={`avatar ${onlineUsers.includes(contact._id) ? "online" : "offline"}`}>
-              <div className="size-12 rounded-full">
-                <img src={contact.profilePic || "/avatar.png"} alt={contact.fullName} />
-              </div>
-            </div>
-            <h4 className="text-slate-200 font-medium truncate">{contact.fullName}</h4>
-          </div>
-        </div>
-      ))}
-    </>
+    <ul className="divide-y divide-rule/70">
+      {allContacts.map((contact) => {
+        const isOnline = onlineUsers.includes(contact._id);
+
+        return (
+          <li key={contact._id}>
+            <button
+              type="button"
+              onClick={() => setSelectedUser(contact)}
+              aria-current={selectedUser?._id === contact._id ? "true" : undefined}
+              aria-label={`Start a conversation with ${contact.fullName}`}
+              className="rail-item"
+            >
+              <span className="portrait h-10 w-10">
+                <img src={contact.profilePic || "/avatar.png"} alt="" />
+                <span className="presence" data-online={isOnline ? "true" : "false"} />
+              </span>
+
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[14.5px] font-medium text-ink">
+                  {contact.fullName}
+                </span>
+                <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-label text-ink-muted">
+                  {isOnline ? "Online" : "Away"}
+                </span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
-export default ChatsList;
+
+export default ContactList;

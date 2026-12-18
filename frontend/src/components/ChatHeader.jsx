@@ -20,27 +20,44 @@ function ChatHeader() {
   }, [setSelectedUser]);
 
   return (
-    <div
-      className='flex justify-between items-center bg-slate-800/50 border-b
-   border-slate-700/50 max-h-[84px] px-6 flex-1'
-    >
-      <div className='flex items-center space-x-3'>
-        <div className={`avatar ${isOnline ? "online" : "offline"}`}>
-          <div className='w-12 rounded-full'>
-            <img src={selectedUser.profilePic || "/avatar.png"} alt={selectedUser.fullName} />
+    <div className="flex items-center border-b border-rule px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex min-h-16 w-full max-w-prose items-center justify-between">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="portrait h-9 w-9">
+            <img src={selectedUser.profilePic || "/avatar.png"} alt="" />
+            <span className="presence" data-online={isOnline ? "true" : "false"} />
+          </span>
+
+          <div className="min-w-0">
+            <h2 className="truncate font-display text-[18px] leading-tight tracking-[-0.01em]">
+              {selectedUser.fullName}
+            </h2>
+            <p className="mt-0.5 font-mono text-[11px] uppercase tracking-label text-ink-muted">
+              <span className={isOnline ? "text-moss" : "text-ink-muted"}>
+                {isOnline ? "Online" : "Offline"}
+              </span>
+            </p>
           </div>
         </div>
 
-        <div>
-          <h3 className='text-slate-200 font-medium'>{selectedUser.fullName}</h3>
-          <p className='text-slate-400 text-sm'>{isOnline ? "Online" : "Offline"}</p>
+        <div className="flex items-center gap-2">
+          <span className="hidden font-mono text-[11px] uppercase tracking-label text-ink-muted lg:block">
+            Esc to close
+          </span>
+
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setSelectedUser(null)}
+            aria-label="Close conversation"
+            title="Close conversation"
+          >
+            <XIcon className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
-
-      <button onClick={() => setSelectedUser(null)}>
-        <XIcon className='w-5 h-5 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer' />
-      </button>
     </div>
   );
 }
+
 export default ChatHeader;

@@ -17,8 +17,6 @@ function App() {
     checkAuth();
   }, [checkAuth]);
 
-
-
   // Redirect logic
 
   useEffect(() => {
@@ -40,21 +38,38 @@ function App() {
   if (isCheckingAuth) return <PageLoader />;
 
   return (
-    <div className="min-h-screen bg-slate-900 relative flex items-center justify-center p-4 overflow-hidden">
-      {/* DECORATORS */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]" />
-      <div className="absolute top-0 -left-4 size-96 bg-pink-500 opacity-20 blur-[100px]" />
-      <div className="absolute bottom-0 -right-4 size-96 bg-cyan-500 opacity-20 blur-[100px]" />
+    <>
+      <div className="paper-grain min-h-[100dvh] bg-paper text-ink">
+        <div className="relative z-10 flex min-h-[100dvh] flex-col">
+          <Routes>
+            <Route path="/" element={authUser ? <ChatPage /> : <Navigate to="/login" replace />} />
+            <Route path="/login" element={!authUser ? <LoginPage /> : <Navigate to="/" replace />} />
+            <Route path="/signup" element={!authUser ? <SignUpPage /> : <Navigate to="/" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </div>
+      </div>
 
-      <Routes>
-        <Route path="/" element={authUser ? <ChatPage /> : <Navigate to="/login" replace />} />
-        <Route path="/login" element={!authUser ? <LoginPage /> : <Navigate to="/" replace />} />
-        <Route path="/signup" element={!authUser ? <SignUpPage /> : <Navigate to="/" replace />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-
-      <Toaster />
-    </div>
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          style: {
+            background: "#191714",
+            color: "#FAF6EE",
+            border: "1px solid #4A443B",
+            borderRadius: "2px",
+            fontSize: "13px",
+            padding: "10px 14px",
+          },
+          success: {
+            iconTheme: { primary: "#456B4E", secondary: "#FAF6EE" },
+          },
+          error: {
+            iconTheme: { primary: "#A94424", secondary: "#FAF6EE" },
+          },
+        }}
+      />
+    </>
   );
 }
 

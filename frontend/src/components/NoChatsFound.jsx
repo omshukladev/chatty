@@ -1,27 +1,28 @@
-import { MessageCircleIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import { useChatStore } from "../store/useChatStore";
 
 function NoChatsFound() {
   const { setActiveTab } = useChatStore();
 
   return (
-    <div className="flex flex-col items-center justify-center py-10 text-center space-y-4">
-      <div className="w-16 h-16 bg-cyan-500/10 rounded-full flex items-center justify-center">
-        <MessageCircleIcon className="w-8 h-8 text-cyan-400" />
-      </div>
-      <div>
-        <h4 className="text-slate-200 font-medium mb-1">No conversations yet</h4>
-        <p className="text-slate-400 text-sm px-6">
-          Start a new chat by selecting a contact from the contacts tab
-        </p>
-      </div>
+    <div className="px-6 py-12">
+      <p className="label">Empty</p>
+      <h4 className="mt-3 font-display text-[22px] leading-tight tracking-[-0.01em]">
+        No conversations yet
+      </h4>
+      <p className="mt-2 max-w-[34ch] text-[14px] leading-relaxed text-ink-soft">
+        Open a contact to write the first message. The thread will appear here.
+      </p>
       <button
+        type="button"
         onClick={() => setActiveTab("contacts")}
-        className="px-4 py-2 text-sm text-cyan-400 bg-cyan-500/10 rounded-lg hover:bg-cyan-500/20 transition-colors"
+        className="mt-5 inline-flex min-h-11 items-center gap-2 border-b border-ink pb-1 font-mono text-[11px] uppercase tracking-label text-ink transition-colors duration-150 hover:border-clay hover:text-clay"
       >
-        Find contacts
+        Browse contacts
+        <ArrowRightIcon className="h-3 w-3" aria-hidden="true" />
       </button>
     </div>
   );
 }
+
 export default NoChatsFound;

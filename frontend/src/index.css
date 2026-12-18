@@ -2,34 +2,333 @@
 @tailwind components;
 @tailwind utilities;
 
-@property --border-angle {
-  inherits: false;
-  initial-value: 0deg;
-  syntax: "<angle>";
+:root {
+  --paper: #f3ede2;
+  --paper-raised: #faf6ee;
+  --ink: #191714;
+  --rule: #d8cebd;
+  --clay: #a94424;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 
-.input {
-  @apply w-full bg-slate-800/50 border border-slate-700 rounded-lg py-2 pl-10 pr-4 text-slate-200 placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-transparent;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--clay);
+    color: var(--paper-raised);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--clay);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    touch-action: manipulation;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  @media (min-width: 640px) {
+    input,
+    textarea,
+    select {
+      font-size: 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
-.auth-input-icon {
-  @apply absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 size-5;
+@layer components {
+  /* Paper atmosphere: a fixed fibre texture behind the whole desk */
+  .paper-grain {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .paper-grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    opacity: 0.035;
+  }
+
+  /* Small mono registry label */
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-label text-ink-muted;
+  }
+
+  /* Controls */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm font-sans text-[13px] font-semibold;
+    transition-property: background-color, color, border-color, transform;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-out);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-40;
+  }
+
+  .btn-primary {
+    @apply min-h-11 w-full bg-ink px-4 py-3 text-paper-raised hover:bg-clay-deep;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-sm text-ink-muted sm:h-9 sm:w-9;
+    transition-property: background-color, color, border-color, transform;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-out);
+  }
+
+  .icon-btn:hover {
+    @apply bg-paper-sunken text-ink;
+  }
+
+  .icon-btn:active {
+    transform: scale(0.96);
+  }
+
+  /* Form fields */
+  .field-label {
+    @apply mb-2 block font-mono text-[11px] uppercase tracking-label text-ink-muted;
+  }
+
+  .field {
+    @apply w-full rounded-sm border border-[#8c816e] bg-paper-raised px-3 py-2.5 text-base text-ink sm:text-[15px];
+    transition-property: border-color, background-color;
+    transition-duration: 150ms;
+  }
+
+  .field::placeholder {
+    color: #746a59;
+  }
+
+  .field:hover {
+    border-color: theme(colors.ink.soft);
+  }
+
+  .field:focus {
+    @apply border-clay;
+  }
+
+  .field:disabled {
+    @apply cursor-not-allowed bg-paper-sunken text-ink-muted;
+  }
+
+  /* Conversation rows */
+  .rail-item {
+    @apply flex w-full items-center gap-3 border border-transparent px-4 py-3 text-start;
+    transition-property: background-color, border-color, color;
+    transition-duration: 150ms;
+  }
+
+  .rail-item:hover {
+    @apply bg-paper-sunken/70;
+  }
+
+  .rail-item[aria-current="true"] {
+    @apply border-rule bg-paper-raised;
+  }
+
+  /* Square portrait with a hairline frame */
+  .portrait {
+    @apply relative block shrink-0 rounded-sm border border-rule bg-paper-sunken;
+    outline: 1px solid rgba(25, 23, 20, 0.06);
+    outline-offset: -1px;
+  }
+
+  .portrait img {
+    @apply h-full w-full rounded-[1px] object-cover;
+  }
+
+  .presence {
+    @apply absolute -bottom-1 -end-1 block h-2.5 w-2.5 rounded-[1px];
+    border: 2px solid var(--paper-raised);
+  }
+
+  .presence[data-online="true"] {
+    background: theme(colors.moss.DEFAULT);
+  }
+
+  .presence[data-online="false"] {
+    background: theme(colors.rule.strong);
+  }
+
+  /* Message notes */
+  .note {
+    @apply w-fit max-w-[82%] rounded-md border px-4 py-3 text-[15px] leading-[1.55];
+  }
+
+  .note-them {
+    @apply me-auto border-rule bg-paper-raised text-ink;
+  }
+
+  .note-mine {
+    @apply ms-auto border-ink bg-ink text-paper-raised;
+  }
+
+  .note-meta {
+    @apply mt-2 block font-mono text-[11px] uppercase tracking-label;
+  }
+
+  .note-them .note-meta {
+    @apply text-ink-muted;
+  }
+
+  .note-mine .note-meta {
+    @apply text-end text-[#b8b0a1];
+  }
+
+  .note-failed {
+    @apply border-clay-light;
+  }
+
+  .note-failed .note-meta {
+    @apply text-clay-light;
+  }
+
+  /* Scroll surfaces */
+  .scroll-area {
+    scrollbar-width: thin;
+    scrollbar-color: #c3b6a0 transparent;
+  }
+
+  .scroll-area::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scroll-area::-webkit-scrollbar-thumb {
+    background: #d8cebd;
+    border: 3px solid var(--paper);
+  }
+
+  .spinner {
+    animation: turn 800ms linear infinite;
+  }
+
+  .loading-line {
+    @apply h-px w-10 bg-clay;
+  }
 }
 
-.auth-input-label {
-  @apply block text-sm font-medium text-slate-300 mb-2;
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.auth-badge {
-  @apply inline-flex items-center px-3 py-1 text-xs font-medium rounded-full bg-cyan-500/20 text-cyan-300;
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.auth-btn {
-  @apply w-full bg-cyan-500 text-white rounded-lg py-2.5 font-medium
-  hover:bg-cyan-600 focus:ring-2 focus:ring-cyan-500;
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.auth-link {
-  @apply px-4 py-2 inline-block bg-cyan-500/10 rounded-lg text-cyan-400
-  hover:text-cyan-500 text-sm transition-colors;
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes loading-line {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter-note {
+    animation: note-in 180ms var(--ease-out) both;
+  }
+
+  .enter-panel {
+    animation: panel-in 240ms var(--ease-out) both;
+  }
+
+  .pulse-block {
+    animation: soft-pulse 1.6s ease-in-out infinite;
+  }
+
+  .loading-line {
+    animation: loading-line 1.2s var(--ease-out) infinite;
+  }
+}
+
+/* Touch input keeps full-size targets and 16px fields at every width */
+@media (pointer: coarse) {
+  .icon-btn {
+    height: 2.75rem;
+    width: 2.75rem;
+  }
+
+  .btn {
+    min-height: 2.75rem;
+  }
+
+  .field {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
 }

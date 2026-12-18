@@ -10,22 +10,19 @@ function ChatContainer() {
   const {
     selectedUser,
     getMessagesByUserId,
+    retryMessage,
     messages,
     isMessagesLoading,
-    subscribeToMessages,
-    unsubscribeFromMessages,
   } = useChatStore();
   const { authUser } = useAuthStore();
   const messageEndRef = useRef(null);
+  const selectedUserId = selectedUser?._id;
 
   useEffect(() => {
-    if (!selectedUser) return;
+    if (!selectedUserId) return;
 
-    getMessagesByUserId(selectedUser._id);
-    subscribeToMessages();
-
-    return () => unsubscribeFromMessages();
-  }, [selectedUser]);
+    getMessagesByUserId(selectedUserId);
+  }, [selectedUserId, getMessagesByUserId]);
 
   useEffect(() => {
     if (messageEndRef.current) {
@@ -33,61 +30,78 @@ function ChatContainer() {
     }
   }, [messages]);
 
-  if (!selectedUser) return <NoChatHistoryPlaceholder name='Select a chat' />;
+  if (!selectedUser) return <NoChatHistoryPlaceholder name="Select a chat" />;
 
   return (
-    <>
+    <div className="flex min-h-0 flex-1 flex-col">
       <ChatHeader />
-      <div className='flex-1 px-6 overflow-y-auto py-8'>
-        {isMessagesLoading ? (
-          <MessagesLoadingSkeleton />
-        ) : messages.length === 0 ? (
-          <NoChatHistoryPlaceholder name={selectedUser.fullName} />
-        ) : (
-          <div className='max-w-3xl mx-auto space-y-6'>
-            {messages.map((msg) => (
-              <div
-                key={msg._id}
-                className={`chat ${msg.senderId === authUser._id ? "chat-end" : "chat-start"}`}
-              >
-                <div
-                  className={`chat-bubble relative ${
-                    msg.senderId === authUser._id
-                      ? "bg-cyan-600 text-white"
-                      : "bg-slate-800 text-slate-200"
-                  }`}
-                >
-                  {msg.images && (
-                    <img
-                      src={Array.isArray(msg.images) ? msg.images[0] : msg.images}
-                      alt='Shared'
-                      className='rounded-lg h-48 object-cover'
-                    />
-                  )}
-                  {msg.text && typeof msg.text === "string" && (
-                    <p className='mt-2'>
-                      {/* If text contains a colon and looks like encrypted data but isn't marked as decrypted,
-                          show a placeholder message instead */}
-                      {msg.text.includes(":") && msg.text.length > 20 && !msg.isDecrypted
-                        ? "Message decryption pending..."
-                        : msg.text}
-                    </p>
-                  )}
-                  <p className='text-xs mt-1 opacity-75 flex items-center gap-1'>
-                    {new Date(msg.createdAt).toLocaleTimeString(undefined, {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })}
-                  </p>
-                </div>
-              </div>
-            ))}
-            <div ref={messageEndRef} />
-          </div>
-        )}
+
+      <div className="scroll-area min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-prose" role="log" aria-label="Messages">
+          {isMessagesLoading ? (
+            <MessagesLoadingSkeleton />
+          ) : messages.length === 0 ? (
+            <NoChatHistoryPlaceholder name={selectedUser.fullName} />
+          ) : (
+            <div className="space-y-4">
+              {messages.map((msg) => {
+                const isMine = msg.senderId === authUser._id;
+                const isPending = Boolean(msg.isPending);
+                const isFailed = Boolean(msg.isFailed);
+                const attachment = Array.isArray(msg.images) ? msg.images[0] : msg.images;
+
+                return (
+                  <article
+                    key={msg._id}
+                    className={`note enter-note ${isMine ? "note-mine" : "note-them"} ${
+                      isFailed ? "note-failed" : ""
+                    }`}
+                  >
+                    {attachment && (
+                      <img
+                        src={attachment}
+                        alt="Shared attachment"
+                        className="mb-2 max-h-64 w-auto max-w-full rounded-[1px] border border-rule object-cover"
+                      />
+                    )}
+
+                    {msg.text && typeof msg.text === "string" && (
+                      <p className="whitespace-pre-wrap break-words">{msg.text}</p>
+                    )}
+
+                    <span className="note-meta">
+                      {isFailed ? (
+                        <>
+                          Not sent ·{" "}
+                          <button
+                            type="button"
+                            onClick={() => retryMessage(msg)}
+                            aria-label="Retry sending this message"
+                            className="relative underline decoration-1 underline-offset-2 after:absolute after:-inset-3 after:content-[''] hover:text-paper-raised focus-visible:outline-[#FAF6EE]"
+                          >
+                            Retry
+                          </button>
+                        </>
+                      ) : isPending ? (
+                        "Sending"
+                      ) : (
+                        new Date(msg.createdAt).toLocaleTimeString(undefined, {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })
+                      )}
+                    </span>
+                  </article>
+                );
+              })}
+              <div ref={messageEndRef} />
+            </div>
+          )}
+        </div>
       </div>
+
       <MessageInput />
-    </>
+    </div>
   );
 }
 

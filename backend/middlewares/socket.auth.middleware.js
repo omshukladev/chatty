@@ -44,3 +44,8 @@ export const socketAuthMiddleware = async (socket, next) => {
     next(new Error("Unauthorized - Authentication failed"));
   }
 };
+
+
+// so how this socket auth work is it take the token from the cookie and verify with access token secret if valid then it find the user in the database and attach the user to the socket object so that we can use it in the socket events
+// and where these token made is in the auth controller when user login or register the token is send in the cookie both access token and refresh token 
+// normal login and signup token use in socket auth ? yes both normal login and signup token use in socket auth as both generate the access token and set in the cookie

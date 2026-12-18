@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useAuthStore } from "../store/useAuthStore";
-import BorderAnimatedContainer from "../components/BorderAnimatedContainer";
-import { MessageCircleIcon, LockIcon, MailIcon, UserIcon, LoaderIcon } from "lucide-react";
+import AuthLayout from "../components/AuthLayout";
+import { ArrowRightIcon, LoaderIcon } from "lucide-react";
 import { Link } from "react-router";
 
 function SignUpPage() {
@@ -14,111 +14,138 @@ function SignUpPage() {
   };
 
   return (
-    <div className="w-full flex items-center justify-center p-4 bg-slate-900">
-      <div className="relative w-full max-w-6xl md:h-[800px] h-[650px]">
-        <BorderAnimatedContainer>
-          <div className="w-full flex flex-col md:flex-row">
-            {/* FORM CLOUMN - LEFT SIDE */}
-            <div className="md:w-1/2 p-8 flex items-center justify-center md:border-r border-slate-600/30">
-              <div className="w-full max-w-md">
-                {/* HEADING TEXT */}
-                <div className="text-center mb-8">
-                  <MessageCircleIcon className="w-12 h-12 mx-auto text-slate-400 mb-4" />
-                  <h2 className="text-2xl font-bold text-slate-200 mb-2">Create Account</h2>
-                  <p className="text-slate-400">Sign up for a new account</p>
-                </div>
-
-                {/* FORM */}
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* FULL NAME */}
-                  <div>
-                    <label className="auth-input-label">Full Name</label>
-                    <div className="relative">
-                      <UserIcon className="auth-input-icon" />
-
-                      <input
-                        type="text"
-                        value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="input"
-                        placeholder="John Doe"
-                      />
-                    </div>
-                  </div>
-
-                  {/* EMAIL INPUT */}
-                  <div>
-                    <label className="auth-input-label">Email</label>
-                    <div className="relative">
-                      <MailIcon className="auth-input-icon" />
-
-                      <input
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="input"
-                        placeholder="johndoe@gmail.com"
-                      />
-                    </div>
-                  </div>
-
-                  {/* PASSWORD INPUT */}
-                  <div>
-                    <label className="auth-input-label">Password</label>
-                    <div className="relative">
-                      <LockIcon className="auth-input-icon" />
-
-                      <input
-                        type="password"
-                        value={formData.password}
-                        onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                        className="input"
-                        placeholder="Enter your password"
-                      />
-                    </div>
-                  </div>
-
-                  {/* SUBMIT BUTTON */}
-                  <button className="auth-btn" type="submit" disabled={isSigningUp}>
-                    {isSigningUp ? (
-                      <LoaderIcon className="w-full h-5 animate-spin text-center" />
-                    ) : (
-                      "Create Account"
-                    )}
-                  </button>
-                </form>
-
-                <div className="mt-6 text-center">
-                  <Link to="/login" className="auth-link">
-                    Already have an account? Login
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* FORM ILLUSTRATION - RIGHT SIDE */}
-            <div className="hidden md:w-1/2 md:flex items-center justify-center p-6 bg-gradient-to-bl from-slate-800/20 to-transparent">
-              <div>
-                <img
-                  src="/signup.png"
-                  alt="People using mobile devices"
-                  className="w-full h-auto object-contain"
-                />
-                <div className="mt-6 text-center">
-                  <h3 className="text-xl font-medium text-cyan-400">Start Your Journey Today</h3>
-
-                  <div className="mt-4 flex justify-center gap-4">
-                    <span className="auth-badge">Free</span>
-                    <span className="auth-badge">Easy Setup</span>
-                    <span className="auth-badge">Private</span>
-                  </div>
-                </div>
-              </div>
+    <AuthLayout
+      eyebrow="Create account"
+      title={
+        <>
+          Begin a
+          <br />
+          correspondence.
+        </>
+      }
+      lede="A name, an email, a password. That is the whole setup. Your first message can go out as soon as the account exists."
+      panel={
+        <>
+          <p className="font-display text-[clamp(1.55rem,2.6vw,2.05rem)] leading-[1.25] tracking-[-0.01em] text-ink">
+            Two people, one thread.
+          </p>
+          <div className="mt-8 border-y border-rule/70 py-5">
+            <p className="font-display text-[15px] italic leading-[1.8] text-ink-soft">
+              I will write on Tuesday, once the workshop closes. Bring the
+              sketches from the east wall if you still have them.
+            </p>
+            <div className="mt-4 flex items-center justify-between font-mono text-[11px] uppercase tracking-label text-ink-muted">
+              <span>Specimen</span>
+              <span>14:20</span>
             </div>
           </div>
-        </BorderAnimatedContainer>
+          <dl className="mt-8 space-y-0">
+            <div className="flex gap-4 border-t border-rule/70 py-4">
+              <dt className="w-6 shrink-0 font-mono text-[11px] uppercase tracking-label text-clay">
+                01
+              </dt>
+              <dd className="text-[13.5px] leading-relaxed text-ink-soft">
+                Passwords are hashed with bcrypt, never stored as text.
+              </dd>
+            </div>
+            <div className="flex gap-4 border-t border-rule/70 py-4">
+              <dt className="w-6 shrink-0 font-mono text-[11px] uppercase tracking-label text-clay">
+                02
+              </dt>
+              <dd className="text-[13.5px] leading-relaxed text-ink-soft">
+                Images are hosted on Cloudinary, never inside the message record.
+              </dd>
+            </div>
+          </dl>
+        </>
+      }
+    >
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div>
+          <label htmlFor="fullName" className="field-label">
+            Full name
+          </label>
+          <input
+            id="fullName"
+            name="fullName"
+            type="text"
+            autoComplete="name"
+            required
+            maxLength={50}
+            value={formData.fullName}
+            onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+            className="field"
+            placeholder="John Doe"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="email" className="field-label">
+            Email
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            className="field"
+            placeholder="you@example.com"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="password" className="field-label">
+            Password
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autoComplete="new-password"
+            required
+            minLength={5}
+            value={formData.password}
+            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+            className="field"
+            placeholder="At least 5 characters"
+          />
+          <p className="mt-2 font-mono text-[11px] uppercase tracking-label text-ink-muted">
+            Minimum 5 characters
+          </p>
+        </div>
+
+        <button
+          className="btn btn-primary"
+          type="submit"
+          disabled={isSigningUp}
+          aria-busy={isSigningUp}
+        >
+          {isSigningUp ? (
+            <>
+              <LoaderIcon className="spinner h-4 w-4" aria-hidden="true" />
+              Creating account
+            </>
+          ) : (
+            "Create account"
+          )}
+        </button>
+      </form>
+
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-5 text-[13.5px] text-ink-soft">
+        <span>Already have an account?</span>
+        <Link
+          to="/login"
+          className="inline-flex min-h-11 items-center gap-2 border-b border-ink pb-1 font-mono text-[11px] uppercase tracking-label text-ink transition-colors duration-150 hover:border-clay hover:text-clay"
+        >
+          Sign in
+          <ArrowRightIcon className="h-3 w-3" aria-hidden="true" />
+        </Link>
       </div>
-    </div>
+    </AuthLayout>
   );
 }
+
 export default SignUpPage;

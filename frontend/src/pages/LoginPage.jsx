@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useAuthStore } from "../store/useAuthStore";
-import BorderAnimatedContainer from "../components/BorderAnimatedContainer";
-import { MessageCircleIcon, MailIcon, LoaderIcon, LockIcon } from "lucide-react";
+import AuthLayout from "../components/AuthLayout";
+import { ArrowRightIcon, LoaderIcon } from "lucide-react";
 import { Link } from "react-router";
 
 function LoginPage() {
@@ -14,95 +14,115 @@ function LoginPage() {
   };
 
   return (
-    <div className="w-full flex items-center justify-center p-4 bg-slate-900">
-      <div className="relative w-full max-w-6xl md:h-[800px] h-[650px]">
-        <BorderAnimatedContainer>
-          <div className="w-full flex flex-col md:flex-row">
-            {/* FORM CLOUMN - LEFT SIDE */}
-            <div className="md:w-1/2 p-8 flex items-center justify-center md:border-r border-slate-600/30">
-              <div className="w-full max-w-md">
-                {/* HEADING TEXT */}
-                <div className="text-center mb-8">
-                  <MessageCircleIcon className="w-12 h-12 mx-auto text-slate-400 mb-4" />
-                  <h2 className="text-2xl font-bold text-slate-200 mb-2">Welcome Back</h2>
-                  <p className="text-slate-400">Login to access to your account</p>
-                </div>
-
-                {/* FORM */}
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* EMAIL INPUT */}
-                  <div>
-                    <label className="auth-input-label">Email</label>
-                    <div className="relative">
-                      <MailIcon className="auth-input-icon" />
-
-                      <input
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="input"
-                        placeholder="johndoe@gmail.com"
-                      />
-                    </div>
-                  </div>
-
-                  {/* PASSWORD INPUT */}
-                  <div>
-                    <label className="auth-input-label">Password</label>
-                    <div className="relative">
-                      <LockIcon className="auth-input-icon" />
-
-                      <input
-                        type="password"
-                        value={formData.password}
-                        onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                        className="input"
-                        placeholder="Enter your password"
-                      />
-                    </div>
-                  </div>
-
-                  {/* SUBMIT BUTTON */}
-                  <button className="auth-btn" type="submit" disabled={isLoggingIn}>
-                    {isLoggingIn ? (
-                      <LoaderIcon className="w-full h-5 animate-spin text-center" />
-                    ) : (
-                      "Sign In"
-                    )}
-                  </button>
-                </form>
-
-                <div className="mt-6 text-center">
-                  <Link to="/signup" className="auth-link">
-                    Don't have an account? Sign Up
-                  </Link>
-                </div>
-              </div>
+    <AuthLayout
+      eyebrow="Sign in"
+      title={
+        <>
+          Pick up where
+          <br />
+          you left off.
+        </>
+      }
+      lede="Your conversations are waiting. Messages are encrypted before they reach the database, then kept between you and the person you wrote to."
+      panel={
+        <>
+          <p className="font-display text-[clamp(1.55rem,2.6vw,2.05rem)] leading-[1.25] tracking-[-0.01em] text-ink">
+            &ldquo;A conversation is a thing you keep.&rdquo;
+          </p>
+          <div className="mt-8 h-px w-16 bg-clay" />
+          <dl className="mt-8 space-y-0">
+            <div className="flex gap-4 border-t border-rule/70 py-4">
+              <dt className="w-6 shrink-0 font-mono text-[11px] uppercase tracking-label text-clay">
+                01
+              </dt>
+              <dd className="text-[13.5px] leading-relaxed text-ink-soft">
+                Messages are encrypted with AES-256-CBC before storage.
+              </dd>
             </div>
-
-            {/* FORM ILLUSTRATION - RIGHT SIDE */}
-            <div className="hidden md:w-1/2 md:flex items-center justify-center p-6 bg-gradient-to-bl from-slate-800/20 to-transparent">
-              <div>
-                <img
-                  src="/login.png"
-                  alt="People using mobile devices"
-                  className="w-full h-auto object-contain"
-                />
-                <div className="mt-6 text-center">
-                  <h3 className="text-xl font-medium text-cyan-400">Connect anytime, anywhere</h3>
-
-                  <div className="mt-4 flex justify-center gap-4">
-                    <span className="auth-badge">Free</span>
-                    <span className="auth-badge">Easy Setup</span>
-                    <span className="auth-badge">Private</span>
-                  </div>
-                </div>
-              </div>
+            <div className="flex gap-4 border-t border-rule/70 py-4">
+              <dt className="w-6 shrink-0 font-mono text-[11px] uppercase tracking-label text-clay">
+                02
+              </dt>
+              <dd className="text-[13.5px] leading-relaxed text-ink-soft">
+                Sessions travel in httpOnly cookies, never in local storage.
+              </dd>
             </div>
-          </div>
-        </BorderAnimatedContainer>
+            <div className="flex gap-4 border-t border-rule/70 py-4">
+              <dt className="w-6 shrink-0 font-mono text-[11px] uppercase tracking-label text-clay">
+                03
+              </dt>
+              <dd className="text-[13.5px] leading-relaxed text-ink-soft">
+                One conversation at a time, with the person you chose.
+              </dd>
+            </div>
+          </dl>
+        </>
+      }
+    >
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div>
+          <label htmlFor="email" className="field-label">
+            Email
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            className="field"
+            placeholder="you@example.com"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="password" className="field-label">
+            Password
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            required
+            value={formData.password}
+            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+            className="field"
+            placeholder="Your password"
+          />
+        </div>
+
+        <button
+          className="btn btn-primary"
+          type="submit"
+          disabled={isLoggingIn}
+          aria-busy={isLoggingIn}
+        >
+          {isLoggingIn ? (
+            <>
+              <LoaderIcon className="spinner h-4 w-4" aria-hidden="true" />
+              Signing in
+            </>
+          ) : (
+            "Sign in"
+          )}
+        </button>
+      </form>
+
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-5 text-[13.5px] text-ink-soft">
+        <span>No account yet?</span>
+        <Link
+          to="/signup"
+          className="inline-flex min-h-11 items-center gap-2 border-b border-ink pb-1 font-mono text-[11px] uppercase tracking-label text-ink transition-colors duration-150 hover:border-clay hover:text-clay"
+        >
+          Create one
+          <ArrowRightIcon className="h-3 w-3" aria-hidden="true" />
+        </Link>
       </div>
-    </div>
+    </AuthLayout>
   );
 }
+
 export default LoginPage;
